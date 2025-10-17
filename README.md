@@ -19,7 +19,10 @@ Each wrong guess eliminates a language — survive the apocalypse by guessing fa
 
 ## 🚀 Demo
 
-You can play the game locally (instructions below) or deploy it easily on **Vercel**, **Netlify**, or **GitHub Pages**.
+You can play the game locally (instructions below) or visit this **link**:
+```bash
+https://assembly-endgame-sooty.vercel.app
+```
 
 ---
 
