@@ -32,6 +32,7 @@ const App = () => {
   const [CurrentWord, setCurrentWord] = useState<string>("");
   const [ClickedLetter, setClickedLetter] = useState<string []>([]);
   const [showFarewell, setShowFarewell] = useState<boolean>(false);
+  const [showEncouragement, setShowEncouragement] = useState<boolean>(false);
   const [lastWrongGuessCount, setLastWrongGuessCount] = useState<number>(0);
 
   const LetterHandler = (ch: string) => {
@@ -43,9 +44,17 @@ const App = () => {
       // Check if this is a wrong guess
       if (CurrentWord && !CurrentWord.includes(ch)) {
         setShowFarewell(true);
+        setShowEncouragement(false);
       } else {
-        // Correct guess - hide farewell message
-        setShowFarewell(false);
+        // Correct guess - show encouragement if there were previous wrong guesses
+        const currentWrongCount = prev.filter(letter => !CurrentWord.includes(letter)).length;
+        if (currentWrongCount > 0) {
+          setShowEncouragement(true);
+          setShowFarewell(false);
+        } else {
+          setShowFarewell(false);
+          setShowEncouragement(false);
+        }
       }
 
       return next;
@@ -266,11 +275,11 @@ const App = () => {
 
   return (
     <>
-      <div className="flex flex-col justify-center items-center min-h-screen text-center p-2 sm:p-4">
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 sm:mb-4 px-2">
+      <div className="flex flex-col justify-center items-center min-h-screen text-center p-4 sm:p-4">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-4 sm:mb-4 px-4">
           Assembly Endgame
         </h1>
-        <p className="text-sm sm:text-base md:text-lg max-w-xs sm:max-w-md md:max-w-xl text-gray-400 px-2">
+        <p className="text-sm sm:text-base md:text-lg max-w-xs sm:max-w-md md:max-w-xl text-gray-400 px-4 mb-6">
           Guess the words under 8 attempts to make the programming language safe
           from assembly.
         </p>
@@ -296,6 +305,22 @@ const App = () => {
             </p>
           </div>
         )}
+
+        {/* Show encouragement message when correct guess after wrong ones */}
+        {showEncouragement && wrongGuessCount > 0 && !isGameOver && (
+          <div className="mt-3 sm:mt-6 px-3 sm:px-4 py-2 w-72 sm:w-80 rounded mb-3 sm:mb-6 border-2 border-opacity-50 mx-2 bg-green-600 text-white border-green-600">
+            <div className="flex items-center mb-2">
+              <span className="text-xl sm:text-2xl mr-2">✅</span>
+              <span className="font-bold text-sm sm:text-base">
+                You are on the right track!
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm italic">
+              "Keep going!"
+            </p>
+          </div>
+        )}
+
         {isWordGuessed && (
           <ReactConfetti
             width={windowSize.width}
@@ -326,12 +351,12 @@ const App = () => {
           </div>
         )}
 
-        <div className="flex flex-wrap max-w-xs sm:max-w-md md:max-w-lg text-center justify-center mb-4 sm:mb-6 px-2">
+        <div className="flex flex-wrap max-w-xs sm:max-w-md md:max-w-lg text-center justify-center mb-6 sm:mb-6 px-4">
           {languages.map((lang, idx) => (
             <div
               key={lang.name}
               className={clsx(
-                "p-2 sm:p-3 md:p-4 rounded shadow text-center m-0.5 relative text-xs sm:text-sm",
+                "p-2 sm:p-3 md:p-4 rounded shadow text-center m-1 sm:m-0.5 relative text-xs sm:text-sm",
                 idx < wrongGuessCount ? "bg-gray-700 opacity-30" : ""
               )}
               style={
@@ -363,7 +388,7 @@ const App = () => {
           </div>
         )}
 
-        <div className="flex flex-wrap justify-center items-end gap-1 mb-4 sm:mb-6 px-2">
+        <div className="flex flex-wrap justify-center items-end gap-1 mb-6 sm:mb-6 px-4">
           {(CurrentWord || "").split("").map((ch, idx) => (
             <span
               key={idx}
@@ -374,7 +399,7 @@ const App = () => {
           ))}
         </div>
 
-        <div className="w-full max-w-xs sm:max-w-sm md:max-w-lg mb-4 sm:mb-6 px-2">
+        <div className="w-full max-w-xs sm:max-w-sm md:max-w-lg mb-4 sm:mb-6 px-4">
           {["qwertyuiop", "asdfghjkl", "zxcvbnm"].map((row, rIdx) => (
             <div
               key={rIdx}
