@@ -1,77 +1,83 @@
-<<<<<<< HEAD
-# Assembly-endgame
-=======
-# React + TypeScript + Vite
+# ⚙️ Assembly Endgame
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fun React + TypeScript game where you must **guess the hidden programming word** before all programming languages are lost to **Assembly**!  
+Each wrong guess eliminates a language — survive the apocalypse by guessing fast and smart 💀💻.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🧩 Features
 
-## React Compiler
+- 🎮 Interactive **word guessing gameplay**
+- 🔊 **Dynamic victory and defeat sound effects** using the Web Audio API
+- 🎆 **Confetti celebration** when you win
+- 💀 Each wrong guess **“destroys”** a programming language with themed farewell messages
+- 🎨 Styled beautifully with **Tailwind CSS**
+- 📱 Fully **responsive UI** for mobile and desktop
+- ⚡ Built using **React + TypeScript + Vite**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🚀 Demo
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+You can play the game locally (instructions below) or deploy it easily on **Vercel**, **Netlify**, or **GitHub Pages**.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🧠 How to Play
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. Click letters to guess the hidden word.
+2. Each wrong guess destroys a programming language.
+3. Guess the entire word before you lose them all!
+4. Win = 🎉 Confetti celebration and victory sound  
+   Lose = 💀 Dramatic defeat sound and farewell message  
+
+---
+
+## 🛠️ Tech Stack
+
+- **React** (Functional Components + Hooks)
+- **TypeScript**
+- **Tailwind CSS**
+- **Vite**
+- **clsx** (for conditional styling)
+- **react-confetti** (for celebration effects)
+- **Web Audio API** (for sound effects)
+
+---
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/assembly-endgame.git
+   cd assembly-endgame
+2. **Install dependencies**
+   ```bash
+   npm install
+3. **Run Locally**
+   ```bash
+   npm run dev
+4. **Open your browser and visit:**
+   ```bash
+   http://localhost:5173
+   
+## 🧱 Project Structure
+```bash
+src/
+ ┣ App.tsx              # Main game logic
+ ┣ languages.ts         # List of programming languages
+ ┣ utils.ts             # Farewell text generator
+ ┣ words.ts             # Word bank
+ ┣ index.css            # Global styles (Tailwind)
+ ┗ main.tsx             # Entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🎨 Customization
+```bash
+Add or remove languages in languages.ts
+Change farewell messages in utils.ts
+Add new words to words.ts
+Modify colors or themes via Tailwind
 ```
->>>>>>> bff7192 (TS begins)
+
+Made with ❤️ by Rajesh Thapa.
